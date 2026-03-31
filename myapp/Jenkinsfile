@@ -1,10 +1,16 @@
 pipeline {
     agent any
     stages {
+        stage('GitHub Connection Test') {
+            steps {
+                git 'https://github.com/mathy1234/mathivanan-maven.git'
+                echo 'GitHub Connected Successfully'
+            }
+        }
         stage('Build') {
             steps {
                 sh 'mvn clean install'
             }
-        }
+                  }
     }
 }
